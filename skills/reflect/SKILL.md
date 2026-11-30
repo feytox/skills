@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 Goal: the best version of the instruction files, not additions to them.
 
-Focus (may be empty): $ARGUMENTS
+The arguments may give a focus.
 
 1. Load the `context-authoring` skill. Its criteria, mistake list and placement rules apply to every proposal.
 2. Read the files that apply here: project AGENTS.md/CLAUDE.md/GEMINI.md incl. nested ones, rules folders (`.claude/rules/`, `.agents/rules/`), project skills, docs they point to, auto memory if the agent has one, global rules.
