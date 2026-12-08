@@ -13,9 +13,9 @@ Hold the work to the standard in the `idiomatic` skill; read it first. Speed mat
 
 ## Kickoff
 
-Read the task and what it touches as that standard describes. Reply with a numbered list the user can answer point by point: what to do, what to change in this or related tasks (or "nothing"), and open decisions with your recommendation. Don't touch the code or the issue yet; rewrite issue text only when asked.
+Read the task and what it touches as that standard describes. Reply with a numbered list the user can answer point by point: what to do, what to change in this or related tasks (or "nothing"), and open decisions with your recommendation. Don't touch the code or the issue yet.
 
-Once the decisions are settled and before starting the work, record the agreed plan, decisions and their reasons so they survive the session: in a separate plan file in the repo root (not `handoff.md`).
+Once the decisions are settled and before starting the work, write a short plan (decisions, their reasons, and steps, following `context-authoring`) into a separate plan file in `.agent/` (if present) or the repo root (not `handoff.md`, do not commit). Draft or propose an issue update only when asked or when agreed decisions change the issue's scope or criteria.
 
 ## While working
 
