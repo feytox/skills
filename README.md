@@ -1,21 +1,35 @@
-# Skills
+# Skills for coding agents
 
-Skills for coding agents that keep their instruction files short and carry context between sessions.
+Use these skills to work through a change with an agent, pick it up in a fresh session, or improve the instructions the agent follows.
 
-- `context-authoring`: criteria and common mistakes for writing AGENTS.md/CLAUDE.md, skills, handoff files and prompts. The agent loads it before editing any of them.
-- `reflect`: reviews the current session for user corrections and preferences and proposes changes to the instruction files.
-- `handoff`: writes `handoff.md` with what the next session needs after the context is reset.
-- `handoff-resume`: reads `handoff.md`, checks it against the repo and reports where the work stopped.
-- `idiomatic`: holds a review, discussion or task to the standard experienced developers would apply and explains the practices behind it. `pair-task` and `solo-task` use it as their quality bar.
-- `pair-task`: works on a task together with the user step by step.
-- `solo-task`: agrees on acceptance criteria and the costly design decisions with the user, then does the task alone up to the agreed finish (commits, draft PR), checks every criterion and lists open questions in the final message.
-- `agent-state`: keeps the state of a project the agent develops largely on its own in `.agent/`: goals and quality bar, features with acceptance criteria, decisions. The folder stays out of git, so the agent doesn't see it on its own: add a line to your global instructions, such as "If the project root has `.agent/`, load the `agent-state` skill".
-- `dictated`: tells the agent that from now on the user may dictate messages by voice, so it restores misrecognized terms and replies in normal written style instead of the transcript's conversational one.
+## Installation
 
-## Install
+From your project directory, run the installer and choose the skills you want.
 
-```sh
+```fish
 pnpm dlx skills add feytox/skills
 ```
 
-Add `-s <name>` to install only some of them and `-a <agent>` to pick the agent. `reflect`, `handoff-resume`, `idiomatic`, `pair-task`, `solo-task` and `dictated` are meant to be called by hand as slash commands, for example `/pair-task fix the login test`. The agent also writes a handoff when you ask for one in words, for example "write a handoff at the end".
+To install a specific skill for Codex, pass the skill and agent names.
+
+```fish
+pnpm dlx skills add feytox/skills -s context-audit -a codex
+```
+
+## Working on a task
+
+- [pair-task](skills/pair-task/SKILL.md) works through a change with you step by step and explains the design choices along the way.
+- [solo-task](skills/solo-task/SKILL.md) agrees on acceptance criteria, costly decisions and a stopping point with you, then carries the task through to that point.
+- [idiomatic](skills/idiomatic/SKILL.md) reviews a design or implementation against established practice and explains the tradeoffs.
+- [dictated](skills/dictated/SKILL.md) helps the agent interpret speech-to-text errors when you dictate and keeps its replies in written prose.
+
+## Continuing across sessions
+
+- [handoff](skills/handoff/SKILL.md) writes the context a fresh session needs to continue unfinished work. Start the next session with [handoff-resume](skills/handoff-resume/SKILL.md) to check the handoff against the repository and see where to pick up.
+- [agent-state](skills/agent-state/SKILL.md) keeps project goals, feature acceptance criteria and decisions in `.agent/`. To load it across sessions, add this line to your agent instructions: "If the project root contains `.agent/`, load the `agent-state` skill."
+
+## Maintaining agent instructions
+
+- [context-authoring](skills/context-authoring/SKILL.md) guides the agent when writing prompts, skills and instruction files. It helps decide which rules to keep and where they belong.
+- [context-audit](skills/context-audit/SKILL.md) reviews existing instructions against current Anthropic guidance and proposes edits you can accept individually. Ask for it explicitly, for example "Use context-audit to review AGENTS.md".
+- [reflect](skills/reflect/SKILL.md) looks back over a session for corrections and preferences worth carrying forward and suggests where to record them.
